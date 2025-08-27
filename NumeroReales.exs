@@ -26,6 +26,8 @@ defmodule EntradaReales do
   defp generar_mensaje(valor_descuento, valor_final) do
     valor_descuento = valor_descuento |> Float.round(1)
     valor_final = valor_final |> Float.round(1)
-    "Valor de descuento de $#{valor_descuento} y el valor final $# {valor_final}"
+    "Valor de descuento de $#{valor_descuento} y el valor final $#{valor_final}"
   end
 end
+
+EntradaReales.main()

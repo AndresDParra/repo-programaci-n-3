@@ -24,6 +24,21 @@ defmodule Util do
     end
   end
 
+  def ingresar(mensaje, :entero) do
+    try do
+      mensaje
+      |> ingresar(:texto)
+      |> String.to_integer()
+    rescue
+      ArgumentError ->
+        "Error, se espera que ingrese un número entero\n"
+        |> mostrar_error()
+
+        mensaje
+        |> ingresar(:entero)
+    end
+  end
+
   def ingresarJOption(mensaje, :texto) do
     # Llama al programa Java para ingresar texto y capturar la entrada
     case System.cmd("java", ["-cp", ".", "Mensaje", "input", mensaje]) do
@@ -41,7 +56,6 @@ defmodule Util do
   end
 
   # //llama al programa Java para ingresar texto y capturar la entrada
-  x
 
   def ingresarJOptionContarLetras(mensaje, :texto) do
     case System.cmd("java", ["-cp", ".", "MensajeContarLetras", "input", mensaje]) do
@@ -57,4 +71,9 @@ defmodule Util do
         nil
     end
   end
+
+  def mostrar_error(mensaje) do
+    IO.puts(:standard_error, mensaje)
+  end
 end
+
